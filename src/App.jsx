@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
+import Hero from "./components/Hero.jsx";
 
 export default function App() {
     const [isDark, setIsDark] = useState(
@@ -15,7 +16,9 @@ export default function App() {
     return (
         <div className="min-h-screen bg-surface font-body text-ink">
             <Header isDark={isDark} onToggle={toggleTheme} />
-            <p className="bg-surface-alt p-4 text-ink-muted">Contenido provisional</p>
+            <main>
+                <Hero />
+            </main>
         </div>
     );
 }
