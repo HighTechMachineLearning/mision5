@@ -4,6 +4,7 @@ import Hero from "./components/Hero.jsx";
 import Feature from "./components/Feature.jsx";
 import ManageIllustration from "./components/illustrations/ManageIllustration.jsx";
 import SearchIllustration from "./components/illustrations/SearchIllustration.jsx";
+import SpaceIllustration from "./components/illustrations/SpaceIllustration.jsx";
 
 const features = [
     {
@@ -17,6 +18,12 @@ const features = [
         title: "Encuentra cualquier cosa al instante",
         text: "Busca en todo el dispositivo o solo dentro de una carpeta y obtén resultados mientras escribes. Ordénalos por nombre, tamaño o fecha para llegar justo a lo que necesitas.",
         Illustration: SearchIllustration,
+    },
+    {
+        id: "space",
+        title: "Descubre qué ocupa espacio",
+        text: "Mira todos los archivos y carpetas del dispositivo ordenados por tamaño y encuentra de un vistazo qué está llenando tu almacenamiento. Libera espacio sin adivinar.",
+        Illustration: SpaceIllustration,
     },
 ];
 
