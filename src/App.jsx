@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import Header from "./components/Header.jsx";
 
 export default function App() {
-    const [isDark] = useState(
+    const [isDark, setIsDark] = useState(
         () => window.matchMedia("(prefers-color-scheme: dark)").matches,
     );
 
@@ -9,12 +10,12 @@ export default function App() {
         document.documentElement.classList.toggle("dark", isDark);
     }, [isDark]);
 
+    const toggleTheme = () => setIsDark((current) => !current);
+
     return (
         <div className="min-h-screen bg-surface font-body text-ink">
-            <p className="p-4 font-display text-2xl font-bold">EzFile</p>
-            <p className="p-4 text-ink-muted">Texto atenuado</p>
-            <p className="bg-surface-alt p-4">Superficie alternativa</p>
-            <p className="bg-brand p-4 text-on-brand">Marca</p>
+            <Header isDark={isDark} onToggle={toggleTheme} />
+            <p className="bg-surface-alt p-4 text-ink-muted">Contenido provisional</p>
         </div>
     );
 }
