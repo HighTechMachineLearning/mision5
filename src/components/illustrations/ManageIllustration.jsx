@@ -8,7 +8,7 @@ const menuItems = [
 function FileRow({ name, detail, color, selected = false }) {
     return (
         <div
-            className={`flex items-center gap-3 rounded-sm p-2 md:p-3 ${selected ? "bg-brand/15" : ""}`}
+            className={`flex items-center gap-3 rounded-sm p-2 md:p-3 ${selected ? "bg-brand/15 dark:bg-brand/25" : ""}`}
         >
             <span className={`size-8 shrink-0 rounded-sm ${color}`} />
             <span className="flex-1 truncate font-medium">{name}</span>
@@ -27,7 +27,7 @@ export default function ManageIllustration() {
                 color="bg-file-pdf"
                 selected
             />
-            <ul className="ml-11 flex flex-col rounded-sm border border-line bg-surface-alt p-1 shadow-lg md:ml-15">
+            <ul className="ml-13 flex flex-col rounded-sm border border-line bg-surface-alt p-1 shadow-lg md:ml-14 dark:border-brand/50 dark:shadow-none">
                 {menuItems.map(({ label, active }) => (
                     <li
                         key={label}

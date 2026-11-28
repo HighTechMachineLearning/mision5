@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Feature from "./components/Feature.jsx";
@@ -34,7 +34,7 @@ export default function App() {
         () => window.matchMedia("(prefers-color-scheme: dark)").matches,
     );
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         document.documentElement.classList.toggle("dark", isDark);
     }, [isDark]);
 

@@ -64,6 +64,7 @@
 
 /* Tema oscuro: mismos tokens, otros valores */
 .dark {
+    color-scheme: dark;
     --color-surface: #0a1228;
     --color-surface-alt: #152a5c;
     --color-ink: #e6eeff;
