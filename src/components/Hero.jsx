@@ -1,9 +1,10 @@
 import DownloadButton from "./DownloadButton.jsx";
+import HeroIllustration from "./illustrations/HeroIllustration.jsx";
 
 export default function Hero() {
     return (
         <section className="bg-surface">
-            <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-12 text-center md:px-8 md:py-20 lg:py-24">
+            <div className="mx-auto flex max-w-4xl flex-col items-center px-4 pt-12 text-center md:px-8 md:pt-20 lg:pt-24">
                 <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance md:text-6xl lg:text-7xl">
                     Todo lo que guardas, a la vista.
                 </h1>
@@ -18,6 +19,7 @@ export default function Hero() {
                     Para escritorio, tablet y móvil
                 </p>
             </div>
+            <HeroIllustration />
         </section>
     );
 }
