@@ -2,14 +2,14 @@ const blocks = [
     {
         name: "Vídeos",
         size: "24 GB",
-        style: "col-span-2 row-span-3 bg-brand text-on-brand",
+        style: "col-span-2 row-span-3 bg-tone-violet",
     },
-    { name: "Fotos", size: "16 GB", style: "col-span-2 row-span-2 bg-brand/30" },
-    { name: "Apps", size: "4 GB", style: "bg-brand/20" },
-    { name: "Música", size: "4 GB", style: "bg-brand/10" },
-    { name: "Documentos", size: "8 GB", style: "col-span-2 bg-brand/20" },
-    { name: "Descargas", size: "4 GB", style: "bg-brand/10" },
-    { name: "Otros", size: "4 GB", style: "bg-brand/30" },
+    { name: "Fotos", size: "16 GB", style: "col-span-2 row-span-2 bg-tone-teal" },
+    { name: "Apps", size: "4 GB", style: "bg-tone-blue" },
+    { name: "Música", size: "4 GB", style: "bg-tone-pink" },
+    { name: "Documentos", size: "8 GB", style: "col-span-2 bg-tone-amber" },
+    { name: "Descargas", size: "4 GB", style: "bg-tone-green" },
+    { name: "Otros", size: "4 GB", style: "bg-tone-gray" },
 ];
 
 export default function SpaceIllustration() {
@@ -23,7 +23,7 @@ export default function SpaceIllustration() {
                 {blocks.map(({ name, size, style }) => (
                     <div
                         key={name}
-                        className={`flex flex-col justify-between overflow-hidden rounded-sm border border-line p-2 text-xs md:p-3 md:text-sm ${style}`}
+                        className={`flex flex-col justify-between overflow-hidden rounded-sm border border-line p-2 text-xs text-on-tone md:p-3 md:text-sm ${style}`}
                     >
                         <span className="truncate font-bold">{name}</span>
                         <span>{size}</span>

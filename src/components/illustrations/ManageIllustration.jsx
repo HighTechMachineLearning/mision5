@@ -5,14 +5,12 @@ const menuItems = [
     { label: "Eliminar", active: false },
 ];
 
-function FileRow({ name, detail, folder = false, selected = false }) {
+function FileRow({ name, detail, color, selected = false }) {
     return (
         <div
             className={`flex items-center gap-3 rounded-sm p-2 md:p-3 ${selected ? "bg-brand/15" : ""}`}
         >
-            <span
-                className={`size-8 shrink-0 rounded-sm ${folder ? "bg-brand" : "bg-brand/30"}`}
-            />
+            <span className={`size-8 shrink-0 rounded-sm ${color}`} />
             <span className="flex-1 truncate font-medium">{name}</span>
             <span className="text-sm text-ink-muted">{detail}</span>
         </div>
@@ -22,8 +20,13 @@ function FileRow({ name, detail, folder = false, selected = false }) {
 export default function ManageIllustration() {
     return (
         <div className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-4 md:p-6">
-            <FileRow name="Proyectos" detail="Carpeta" folder />
-            <FileRow name="Informe.pdf" detail="2,4 MB" selected />
+            <FileRow name="Proyectos" detail="Carpeta" color="bg-tone-amber" />
+            <FileRow
+                name="Informe.pdf"
+                detail="2,4 MB"
+                color="bg-file-pdf"
+                selected
+            />
             <ul className="ml-11 flex flex-col rounded-sm border border-line bg-surface-alt p-1 shadow-lg md:ml-15">
                 {menuItems.map(({ label, active }) => (
                     <li
@@ -34,8 +37,8 @@ export default function ManageIllustration() {
                     </li>
                 ))}
             </ul>
-            <FileRow name="Fotos" detail="Carpeta" folder />
-            <FileRow name="Notas.txt" detail="12 KB" />
+            <FileRow name="Fotos" detail="Carpeta" color="bg-tone-violet" />
+            <FileRow name="Notas.txt" detail="12 KB" color="bg-tone-gray" />
         </div>
     );
 }

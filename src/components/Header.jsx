@@ -7,15 +7,17 @@ export default function Header({ isDark, onToggle }) {
                 <a href="#" className="font-display text-xl font-bold text-ink">
                     EzFile
                 </a>
-                <nav className="flex items-center gap-4 md:gap-8">
-                    <a
-                        href="#funciones"
-                        className="text-sm font-medium text-ink-muted hover:text-ink md:text-base"
-                    >
-                        Funciones
-                    </a>
+                <div className="flex items-center gap-3 md:gap-8">
+                    <nav aria-label="Principal">
+                        <a
+                            href="#funciones"
+                            className="text-sm font-medium text-ink-muted hover:text-ink md:text-base"
+                        >
+                            Funciones
+                        </a>
+                    </nav>
                     <ThemeToggle isDark={isDark} onToggle={onToggle} />
-                </nav>
+                </div>
             </div>
         </header>
     );

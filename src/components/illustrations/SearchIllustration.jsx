@@ -1,7 +1,22 @@
 const results = [
-    { name: "Informe-2026.pdf", path: "Documentos / Trabajo", size: "2,4 MB" },
-    { name: "Informe-ventas.xlsx", path: "Documentos / Finanzas", size: "860 KB" },
-    { name: "Informe-viaje.docx", path: "Descargas", size: "140 KB" },
+    {
+        name: "Informe-2026.pdf",
+        path: "Documentos / Trabajo",
+        size: "2,4 MB",
+        color: "bg-file-pdf",
+    },
+    {
+        name: "Informe-ventas.xlsx",
+        path: "Documentos / Finanzas",
+        size: "860 KB",
+        color: "bg-file-excel",
+    },
+    {
+        name: "Informe-viaje.docx",
+        path: "Descargas",
+        size: "140 KB",
+        color: "bg-file-word",
+    },
 ];
 
 const sortOptions = [
@@ -32,12 +47,12 @@ export default function SearchIllustration() {
                 ))}
             </div>
             <ul className="flex flex-col gap-2">
-                {results.map(({ name, path, size }) => (
+                {results.map(({ name, path, size, color }) => (
                     <li
                         key={name}
                         className="flex items-center gap-3 rounded-sm border border-line bg-surface p-3"
                     >
-                        <span className="size-8 shrink-0 rounded-sm bg-brand/30" />
+                        <span className={`size-8 shrink-0 rounded-sm ${color}`} />
                         <div className="min-w-0 flex-1">
                             <p className="truncate font-medium">{name}</p>
                             <p className="truncate text-sm text-ink-muted">{path}</p>
