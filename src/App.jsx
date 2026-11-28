@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Feature from "./components/Feature.jsx";
 import ManageIllustration from "./components/illustrations/ManageIllustration.jsx";
+import SearchIllustration from "./components/illustrations/SearchIllustration.jsx";
 
 const features = [
     {
@@ -10,6 +11,12 @@ const features = [
         title: "Gestiona todo a tu manera",
         text: "Crea, renombra y mueve archivos y carpetas con unos pocos toques o clics. Funciona igual en escritorio, tablet y móvil, así tu forma de organizar no cambia de un dispositivo a otro.",
         Illustration: ManageIllustration,
+    },
+    {
+        id: "search",
+        title: "Encuentra cualquier cosa al instante",
+        text: "Busca en todo el dispositivo o solo dentro de una carpeta y obtén resultados mientras escribes. Ordénalos por nombre, tamaño o fecha para llegar justo a lo que necesitas.",
+        Illustration: SearchIllustration,
     },
 ];
 
