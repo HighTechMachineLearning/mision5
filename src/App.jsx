@@ -5,6 +5,7 @@ import Feature from "./components/Feature.jsx";
 import ManageIllustration from "./components/illustrations/ManageIllustration.jsx";
 import SearchIllustration from "./components/illustrations/SearchIllustration.jsx";
 import SpaceIllustration from "./components/illustrations/SpaceIllustration.jsx";
+import FinalCta from "./components/FinalCta.jsx";
 
 const features = [
     {
@@ -56,6 +57,7 @@ export default function App() {
                         </Feature>
                     ))}
                 </div>
+                <FinalCta />
             </main>
         </div>
     );
