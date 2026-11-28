@@ -6,6 +6,7 @@ import ManageIllustration from "./components/illustrations/ManageIllustration.js
 import SearchIllustration from "./components/illustrations/SearchIllustration.jsx";
 import SpaceIllustration from "./components/illustrations/SpaceIllustration.jsx";
 import FinalCta from "./components/FinalCta.jsx";
+import Footer from "./components/Footer.jsx";
 
 const features = [
     {
@@ -59,6 +60,7 @@ export default function App() {
                 </div>
                 <FinalCta />
             </main>
+            <Footer />
         </div>
     );
 }
