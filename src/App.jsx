@@ -1,6 +1,17 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
+import Feature from "./components/Feature.jsx";
+import ManageIllustration from "./components/illustrations/ManageIllustration.jsx";
+
+const features = [
+    {
+        id: "manage",
+        title: "Gestiona todo a tu manera",
+        text: "Crea, renombra y mueve archivos y carpetas con unos pocos toques o clics. Funciona igual en escritorio, tablet y móvil, así tu forma de organizar no cambia de un dispositivo a otro.",
+        Illustration: ManageIllustration,
+    },
+];
 
 export default function App() {
     const [isDark, setIsDark] = useState(
@@ -18,6 +29,19 @@ export default function App() {
             <Header isDark={isDark} onToggle={toggleTheme} />
             <main>
                 <Hero />
+                <div id="funciones">
+                    {features.map(({ id, title, text, Illustration }, index) => (
+                        <Feature
+                            key={id}
+                            title={title}
+                            text={text}
+                            reversed={index % 2 !== 0}
+                            tinted={index % 2 === 0}
+                        >
+                            <Illustration />
+                        </Feature>
+                    ))}
+                </div>
             </main>
         </div>
     );
