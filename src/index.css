@@ -14,7 +14,7 @@
     --color-on-brand: #ffffff;
 
     /* Tipografía: fuentes del sistema */
-    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
     --font-body: ui-sans-serif, system-ui, sans-serif;
 
     /* Radios */
@@ -45,6 +45,15 @@
     --color-file-pdf: #e06c6c;
     --color-file-word: #2b6fd6;
     --color-file-excel: #21a366;
+
+    /* Espaciado propio */
+    --spacing-section: 4rem;
+    --spacing-section-lg: 6rem;
+    --spacing-gutter: 1rem;
+    --spacing-gutter-lg: 2rem;
+
+    /* Sombra */
+    --shadow-menu: 0 10px 15px -3px rgb(0 0 0 / 0.2);
 
     /* Animación de entrada: genera la utilidad animate-fade-up */
     --animate-fade-up: fade-up 0.6s ease-out both;

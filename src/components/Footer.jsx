@@ -1,3 +1,5 @@
+import Logo from "./Logo.jsx";
+
 const links = [
     { label: "Funciones", href: "#funciones" },
     { label: "Privacidad", href: "#" },
@@ -7,11 +9,9 @@ const links = [
 export default function Footer() {
     return (
         <footer className="border-t border-line bg-surface">
-            <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-8">
+            <div className="mx-auto flex max-w-6xl flex-col gap-6 px-gutter py-10 md:flex-row md:items-center md:justify-between md:px-gutter-lg">
                 <div>
-                    <a href="#" className="font-display text-xl font-bold text-ink">
-                        EzFile
-                    </a>
+                    <Logo />
                     <p className="mt-1 text-sm text-ink-muted">
                         © 2026 EzFile. Todo lo que guardas, a la vista.
                     </p>

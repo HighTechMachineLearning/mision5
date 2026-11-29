@@ -14,12 +14,12 @@ const blocks = [
 
 export default function SpaceIllustration() {
     return (
-        <div className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 md:p-6">
+        <div className="flex flex-col gap-3 rounded-lg border-2 border-line bg-surface p-4 md:p-6">
             <div className="flex items-baseline justify-between">
                 <span className="font-bold">Almacenamiento</span>
                 <span className="text-sm text-ink-muted">64 GB en uso</span>
             </div>
-            <div className="grid h-72 grid-cols-4 grid-rows-4 gap-2 md:h-96 md:gap-3">
+            <div className="grid h-80 grid-cols-4 grid-rows-4 gap-2 md:h-96 md:gap-3">
                 {blocks.map(({ name, size, style }) => (
                     <div
                         key={name}

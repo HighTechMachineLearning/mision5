@@ -1,12 +1,11 @@
 import ThemeToggle from "./ThemeToggle.jsx";
+import Logo from "./Logo.jsx";
 
 export default function Header({ isDark, onToggle }) {
     return (
         <header className="border-b border-line bg-surface">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:px-8">
-                <a href="#" className="font-display text-xl font-bold text-ink">
-                    EzFile
-                </a>
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-gutter py-4 md:px-gutter-lg">
+                <Logo />
                 <div className="flex items-center gap-3 md:gap-8">
                     <nav aria-label="Principal">
                         <a

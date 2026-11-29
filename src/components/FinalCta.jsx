@@ -3,7 +3,7 @@ import DownloadButton from "./DownloadButton.jsx";
 export default function FinalCta() {
     return (
         <section className="bg-band text-on-band">
-            <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-16 text-center md:px-8 md:py-24">
+            <div className="mx-auto flex max-w-4xl flex-col items-center px-gutter py-section text-center md:px-gutter-lg md:py-section-lg">
                 <h2 className="font-display text-3xl font-extrabold tracking-tight text-balance md:text-5xl">
                     Pon orden en tus archivos hoy.
                 </h2>

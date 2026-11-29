@@ -27,7 +27,7 @@ const sortOptions = [
 
 export default function SearchIllustration() {
     return (
-        <div className="flex flex-col gap-3 rounded-lg border border-line bg-surface-alt p-4 md:p-6">
+        <div className="flex flex-col gap-3 rounded-lg border-2 border-line bg-surface-alt p-4 md:p-6">
             <div className="flex items-center gap-3 rounded-sm border border-line bg-surface p-3">
                 <span className="size-5 shrink-0 rounded-full border-2 border-brand" />
                 <span className="flex-1 truncate font-medium">informe</span>

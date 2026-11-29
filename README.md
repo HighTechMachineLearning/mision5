@@ -35,8 +35,12 @@ La app, el producto de la landing page, lo decidí yo.
 
 ### 2. El tema es un estado de React que cambia una clase en `<html>`
 
-**Qué hice:** `isDark` vive en `App`, se inicializa con `matchMedia` y un efecto hace `classList.toggle("dark", isDark)`. Después de cargar, la página ya no reacciona a cambios del tema del sistema.
+**Qué hice:** `isDark` vive en `App`, se inicializa con `matchMedia` y un `useLayoutEffect` hace `classList.toggle("dark", isDark)`. El toggle cambia ese estado. La preferencia no se guarda y, tras cargar, la página no reacciona a cambios del tema del sistema.
 
-**Alternativa descartada:** hacerlo solo con CSS, usando `@media (prefers-color-scheme: dark)` para el valor por defecto y un atributo `data-theme` para forzarlo. Sin estado de React para el valor inicial, sin efecto y sin parpadeo al cargar (el primer pintado ya sería correcto).
+**Alternativa descartada:** hacerlo solo con CSS, con `@media (prefers-color-scheme: dark)` para el valor por defecto y un atributo `data-theme` para forzarlo, sin estado de React para el valor inicial.
 
-**Por qué es discutible:** mi solución obliga a un `useEffect` (después `useLayoutEffect`) para sincronizar con algo externo, y a un hueco entre el HTML inicial y el tema correcto. La alternativa en CSS es más robusta, pero habría hecho el toggle más complejo (hay que combinar la media query con el atributo en el CSS). Escogí la de React porque es más simple de razonar y encaja con lo que pedía la guía ("pregúntate si el cálculo puede hacerse durante el render").
+**Por qué es discutible:** la solución con CSS sería más robusta, pero el toggle obliga a combinar la media query con el atributo en el CSS. Elegí el estado de React por simplicidad.
+
+**Sobre el posible parpadeo:** al cargar la página se ve un fondo en blanco antes de que aparezca el contenido. Probé a añadir un script inline en `index.html` que aplicara la clase `dark` antes de que cargara React, y no cambió nada, así que lo revertí. Con lo que he observado, el blanco aparece mientras el navegador descarga y ejecuta el JavaScript, es decir, antes de que exista contenido de la página, y no he visto el contenido pintado con el tema equivocado. No lo he tratado como un problema a resolver.
+
+También opté por no guardar la preferencia de tema del usuario en localStorage porque de eso no va la práctica, va de tailwind css, así que me he centrado en eso.
