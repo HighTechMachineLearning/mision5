@@ -31,14 +31,22 @@ const features = [
 
 export default function App() {
     const [isDark, setIsDark] = useState(
-        () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+        () => document.documentElement.classList.contains("dark"),
     );
 
     useLayoutEffect(() => {
         document.documentElement.classList.toggle("dark", isDark);
     }, [isDark]);
 
-    const toggleTheme = () => setIsDark((current) => !current);
+    const toggleTheme = () => {
+        const next = !isDark;
+        setIsDark(next);
+        try {
+            localStorage.setItem("theme", next ? "dark" : "light");
+        } catch {
+            // Sin localStorage, el toggle funciona pero no se recuerda
+        }
+    };
 
     return (
         <div className="min-h-screen bg-surface font-body text-ink">

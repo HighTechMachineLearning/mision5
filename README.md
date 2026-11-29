@@ -35,12 +35,17 @@ La app, el producto de la landing page, lo decidí yo.
 
 ### 2. El tema es un estado de React que cambia una clase en `<html>`
 
-**Qué hice:** `isDark` vive en `App`, se inicializa con `matchMedia` y un `useLayoutEffect` hace `classList.toggle("dark", isDark)`. El toggle cambia ese estado. La preferencia no se guarda y, tras cargar, la página no reacciona a cambios del tema del sistema.
+**Qué hice:** un script inline en `index.html` decide el tema inicial (la preferencia guardada en `localStorage` o, si no hay, la del sistema) y pone la clase `dark` en `<html>`. `App` lee esa clase para inicializar `isDark`, y un `useLayoutEffect` la mantiene sincronizada. El toggle cambia el estado y guarda la elección en `localStorage`. Tras cargar, la página no reacciona a cambios del tema del sistema.
 
 **Alternativa descartada:** hacerlo solo con CSS, con `@media (prefers-color-scheme: dark)` para el valor por defecto y un atributo `data-theme` para forzarlo, sin estado de React para el valor inicial.
 
-**Por qué es discutible:** la solución con CSS sería más robusta, pero el toggle obliga a combinar la media query con el atributo en el CSS. Elegí el estado de React por simplicidad.
+**Por qué es discutible:** la solución con CSS sería más robusta, pero el toggle obliga a combinar la media query con el atributo en el CSS, y la preferencia guardada requeriría igualmente JavaScript. Elegí el estado de React por simplicidad.
 
-**Sobre el posible parpadeo:** al cargar la página se ve un fondo en blanco antes de que aparezca el contenido. Probé a añadir un script inline en `index.html` que aplicara la clase `dark` antes de que cargara React, y no cambió nada, así que lo revertí. Con lo que he observado, el blanco aparece mientras el navegador descarga y ejecuta el JavaScript, es decir, antes de que exista contenido de la página, y no he visto el contenido pintado con el tema equivocado. No lo he tratado como un problema a resolver.
+**Sobre el flash:** al cargar se veía un fondo blanco antes del contenido. Un primer script que solo aplicaba la clase no lo cambió. Lo que lo eliminó fue `<meta name="color-scheme" content="light dark">`, que indica al navegador el esquema de color antes de que cargue el CSS. El script actual está por la persistencia, no por el flash.
 
-También opté por no guardar la preferencia de tema del usuario en localStorage porque de eso no va la práctica, va de tailwind css, así que me he centrado en eso.
+## Verificación
+He verificado la página con el navegador y sus devtools: modo responsive y devtools de accesibilidad.
+- **Viewports revisados:** 360, 768 y 1280 px, en ambos temas.
+- **Contraste:** todos los textos cumplen WCAG AA y la mayoría AAA. El botón de descarga cumple AAA en ambos modos.
+- **Movimiento reducido:** con `prefers-reduced-motion` activado no hay animaciones y el contenido se ve directamente.
+- **Teclado:** todos los enlaces y el toggle son alcanzables con Tab y muestran anillo de foco.

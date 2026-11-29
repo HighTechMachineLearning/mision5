@@ -27,11 +27,11 @@ const sortOptions = [
 
 export default function SearchIllustration() {
     return (
-        <div className="flex flex-col gap-3 rounded-lg border-2 border-line bg-surface-alt p-4 md:p-6">
-            <div className="flex items-center gap-3 rounded-sm border border-line bg-surface p-3">
+        <div className="flex flex-col gap-3 rounded-panel border-2 border-line bg-surface-alt p-4 md:p-6">
+            <div className="flex items-center gap-3 rounded-control border border-line bg-surface p-3">
                 <span className="size-5 shrink-0 rounded-full border-2 border-brand" />
                 <span className="flex-1 truncate font-medium">informe</span>
-                <span className="shrink-0 rounded-sm bg-brand/15 px-2 py-1 text-xs font-medium text-ink-muted md:text-sm">
+                <span className="shrink-0 rounded-control bg-brand/15 px-2 py-1 text-xs font-medium text-ink-muted md:text-sm">
                     Todo el dispositivo
                 </span>
             </div>
@@ -50,9 +50,9 @@ export default function SearchIllustration() {
                 {results.map(({ name, path, size, color }) => (
                     <li
                         key={name}
-                        className="flex items-center gap-3 rounded-sm border border-line bg-surface p-3"
+                        className="flex items-center gap-3 rounded-control border border-line bg-surface p-3"
                     >
-                        <span className={`size-8 shrink-0 rounded-sm ${color}`} />
+                        <span className={`size-8 shrink-0 rounded-control ${color}`} />
                         <div className="min-w-0 flex-1">
                             <p className="truncate font-medium">{name}</p>
                             <p className="truncate text-sm text-ink-muted">{path}</p>

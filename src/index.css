@@ -13,13 +13,29 @@
     --color-brand: #1d4ed8;
     --color-on-brand: #ffffff;
 
-    /* Tipografía: fuentes del sistema */
+    /* Tipografía: Space Grotesk para títulos, fuente del sistema para texto */
     --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
     --font-body: ui-sans-serif, system-ui, sans-serif;
 
-    /* Radios */
-    --radius-sm: 0.5rem;
-    --radius-lg: 1.5rem;
+    /* Radios propios */
+    --radius-control: 0.5rem;
+    --radius-panel: 1.5rem;
+
+    /* Escala tipográfica propia */
+    --text-display: 2.25rem;
+    --text-display--line-height: 1.1;
+    --text-display-md: 3.75rem;
+    --text-display-md--line-height: 1;
+    --text-display-lg: 4.5rem;
+    --text-display-lg--line-height: 1;
+    --text-heading: 1.875rem;
+    --text-heading--line-height: 1.2;
+    --text-heading-lg: 3rem;
+    --text-heading-lg--line-height: 1.1;
+    --text-lead: 1.125rem;
+    --text-lead--line-height: 1.6;
+    --text-lead-lg: 1.25rem;
+    --text-lead-lg--line-height: 1.6;
 
     /* Botón de descarga */
     --color-cta: #22c55e;
@@ -30,7 +46,6 @@
     --color-on-band: #ffffff;
 
     /* Paleta de tonos para las ilustraciones (igual en ambos temas) */
-    --color-tone-red: #f87171;
     --color-tone-amber: #fbbf24;
     --color-tone-green: #4ade80;
     --color-tone-teal: #2dd4bf;
@@ -87,5 +102,9 @@
     :focus-visible {
         outline: 2px solid var(--color-brand);
         outline-offset: 2px;
+    }
+
+    html {
+        scrollbar-color: var(--color-line) var(--color-surface);
     }
 }

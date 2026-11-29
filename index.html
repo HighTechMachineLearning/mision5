@@ -8,6 +8,18 @@
     <title>EzFile</title>
     <meta name="description"
         content="EzFile te permite gestionar, buscar y ordenar tus archivos al instante, y ver qué ocupa espacio en tu dispositivo." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+        try {
+            const stored = localStorage.getItem("theme");
+            const isDark = stored
+                ? stored === "dark"
+                : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+            // Sin localStorage, la página arranca en claro y el toggle sigue funcionando
+        }
+    </script>
 </head>
 
 <body>
